@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gift for Lolo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;700;800&family=Pacifico&display=swap">
+<style>
+[hidden]{display:none!important}
+/* Layout: one centered stage at a time (gift -> letter -> question -> greeting) over a drifting-bubble aqua backdrop.
+   Single committed look: light aqua water, deep navy ink. */
+:root {
+  --abyss: #052f48;
+  --deep: #0b5d8a;
+  --ocean: #1796c9;
+  --aqua: #2fd0d8;
+  --foam: #ecfcfd;
+  --paper: #fbffff;
+  --ink-soft: #2b5b73;
+  --font-display: "Pacifico", "Segoe Script", cursive;
+  --font-letter: "Lora", Georgia, "Times New Roman", serif;
+  --font-ui: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background-color: #cdeef7;
+  background-image: linear-gradient(165deg, #e3fafc 0%, #bfeaf4 50%, #9ed6ee 100%);
+  background-attachment: fixed;
+  color: var(--abyss);
+  font-family: var(--font-ui);
+  padding-block: 20px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow-x: hidden;
+}
+.bubbles { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.bubbles span {
+  position: absolute; bottom: -80px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.25) 60%, rgba(47,208,216,.25));
+  border: 1px solid rgba(255,255,255,.7);
+  animation: rise linear infinite;
+}
+@keyframes rise { to { transform: translateY(-120vh) translateX(30px); } }
+
+.stage {
+  position: relative; z-index: 1;
+  min-height: calc(100svh - 40px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem; text-align: center;
+}
+.eyebrow { font-weight: 800; letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; color: var(--deep); margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; color: var(--deep); line-height: 1.25; }
+h1 { font-size: clamp(2rem, 7vw, 3.2rem); }
+h2 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+
+/* Gift */
+.gift {
+  position: relative; width: 220px; height: 230px; border: 0; background: none; padding: 0; cursor: pointer;
+  animation: bob 2.4s ease-in-out infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+.gift:focus-visible { outline: 3px solid var(--deep); outline-offset: 8px; border-radius: 12px; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-8px) rotate(-2deg); } 75% { transform: translateY(-8px) rotate(2deg); } }
+.glow {
+  position: absolute; left: 50%; bottom: 90px; width: 300px; height: 300px; margin-left: -150px;
+  background: radial-gradient(circle, rgba(255,255,255,.95), rgba(47,208,216,.45) 45%, transparent 70%);
+  opacity: 0; transform: scale(.3); transition: opacity .6s, transform .8s;
+}
+.box {
+  position: absolute; left: 25px; bottom: 0; width: 170px; height: 130px; border-radius: 8px;
+  background: linear-gradient(160deg, #35b4e0, #0f78ab);
+  box-shadow: 0 18px 30px rgba(5,47,72,.25);
+}
+.box::before, .lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 30px; margin-left: -15px; background: linear-gradient(90deg, #d7f7fa, #f4ffff, #d7f7fa); }
+.lid {
+  position: absolute; left: 10px; bottom: 122px; width: 200px; height: 50px; border-radius: 10px;
+  background: linear-gradient(160deg, #4cc4ea, #1788ba);
+  transform-origin: left bottom;
+  transition: transform .8s cubic-bezier(.3,1.4,.5,1);
+  box-shadow: 0 6px 12px rgba(5,47,72,.2);
+}
+.bow { position: absolute; left: 50%; top: -30px; width: 0; height: 0; }
+.bow::before, .bow::after {
+  content: ""; position: absolute; top: -8px; width: 46px; height: 34px; border: 9px solid #effffe; border-radius: 50%;
+}
+.bow::before { left: -52px; transform: rotate(-22deg); }
+.bow::after { left: 6px; transform: rotate(22deg); }
+.bow i { position: absolute; left: -9px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #effffe; }
+.gift.open { animation: none; }
+.gift.open .lid { transform: translate(34px, -110px) rotate(-30deg); }
+.gift.open .glow { opacity: 1; transform: scale(1); }
+.hint { margin: 0; color: var(--ink-soft); font-weight: 700; }
+
+/* Letter */
+.letter-stage { justify-content: flex-start; padding-block: 24px 40px; }
+.card {
+  width: 100%; max-width: 660px; background: var(--paper); border-radius: 18px;
+  padding: clamp(22px, 5vw, 44px); text-align: left;
+  box-shadow: 0 20px 50px rgba(5,47,72,.18), 0 0 0 1px rgba(23,150,201,.18);
+  animation: lift .7s ease both;
+}
+@keyframes lift { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.card p { font-family: var(--font-letter); font-size: 1.06rem; line-height: 1.8; margin: 0 0 1.15em; color: #0b3a54; }
+.card p strong { color: var(--deep); letter-spacing: .04em; }
+.sign { font-family: var(--font-display) !important; font-size: 1.6rem !important; text-align: right; color: var(--ocean) !important; margin: 1.2em 0 0 !important; }
+.after { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin-top: 2rem; padding-top: 1.6rem; border-top: 1px dashed rgba(23,150,201,.4); }
+.after p { font-family: var(--font-ui); font-size: .95rem; color: var(--ink-soft); margin: 0; text-align: center; }
+
+.btn {
+  font-family: var(--font-ui); font-weight: 800; font-size: 1.1rem; cursor: pointer; border: 0; border-radius: 999px;
+  padding: .85em 2em; color: #fff;
+  background: linear-gradient(135deg, var(--ocean), var(--aqua));
+  box-shadow: 0 8px 20px rgba(23,150,201,.4);
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 26px rgba(23,150,201,.5); }
+.btn:focus-visible { outline: 3px solid var(--abyss); outline-offset: 4px; }
+.btn.ghost { background: var(--foam); color: var(--deep); box-shadow: 0 0 0 2px var(--ocean) inset; }
+.btn.no {
+  background: #fff; color: var(--ink-soft); box-shadow: 0 0 0 2px #9bc7da inset; z-index: 20;
+  transition: left .3s ease, top .3s ease, transform .3s ease;
+}
+
+/* Question */
+.choices { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; align-items: center; min-height: 72px; }
+.btn.yes { font-size: 1.5rem; padding: .8em 2.6em; }
+.slot { display: inline-block; }
+.tease { min-height: 1.5em; margin: 0; font-weight: 700; color: var(--deep); }
+
+/* Greeting */
+.big-heart { font-size: clamp(3rem, 14vw, 5rem); line-height: 1; animation: beat 1.2s ease-in-out infinite; }
+@keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.wish { max-width: 30rem; margin: 0; font-family: var(--font-letter); font-size: 1.1rem; line-height: 1.7; color: #0b3a54; }
+.love { font-family: var(--font-display); font-size: clamp(1.6rem, 6vw, 2.4rem); color: var(--ocean); margin: 0; }
+canvas#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gift, .big-heart, .card { animation: none; }
+  .bubbles { display: none; }
+  .lid, .glow, .btn.no { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+
+<main>
+  <!-- 1. Gift -->
+  <section class="stage" id="gift-stage">
+    <p class="eyebrow">For Lolo</p>
+    <h1>You have a gift</h1>
+    <button class="gift" id="gift" aria-label="Open your gift">
+      <span class="glow"></span>
+      <span class="box"></span>
+      <span class="lid"><span class="bow"><i></i></span></span>
+    </button>
+    <p class="hint">Tap the gift to open it</p>
+  </section>
+
+  <!-- 2. Letter -->
+  <section class="stage letter-stage" id="letter-stage" hidden>
+    <p class="eyebrow">A letter for you</p>
+    <article class="card">
+      <p>Hello, Lolo! It's me, your best friend, and I just want to greet you a very happy and blessed birthday!</p>
+      <p>It's been such a roller coaster of life for us. Last year, nag-OJT pa lang tayo, parehong nagbubuno ng oras at pagod para matapos agad, hanggang sa dumating ang taon na ito where we finally achieved one of our very first goals, which is to graduate. Looking back, ang dami na rin pala nating pinagdaanan, and I'm genuinely proud of how far we've come.</p>
+      <p>I know this is also the beginning of a new chapter in our lives, where we'll have a little less time to spend together as we start pursuing our individual goals and building our careers in the industry. But hey, we're still in the same company! Akalain mo 'yon HAHAHA. I know this journey will open more doors and opportunities for us to have a better and brighter future.</p>
+      <p>Ngayon na deployed ka na, please don't let yourself get discouraged. Kaya mo 'yan, ikaw pa! Maraming naniniwala sa'yo, and I'm definitely one of those people. Always remember that maybe this is one of God's blessings for you, or perhaps He's just testing you and preparing you for something greater. Just keep going, give yourself time to adjust, and eventually, masasanay ka rin at mahahanap mo rin ang groove mo sa work. Don't be too hard on yourself. I know you're capable of doing great things.</p>
+      <p>Also, one of my wishes for you is to always stay safe and healthy. Knowing you, na lagi kang sakitin, HAHAHA, please take good care of yourself. Don't forget to rest and look after your health, especially now that we're both becoming more occupied with work and responsibilities.</p>
+      <p>I also want to say sorry if there are times na lagi kitang inaaway, pinagsasabihan, or nagagalitan. You know naman that I don't do those things just to make you feel bad. Sometimes, I just want you to realize your mistakes, learn from them, and become a better version of yourself. I'm not just treating you as a friend or best bro, but as a brother, someone whom I genuinely care about and want to see grow in life. You're one of the people who knows me the most (sana HAHAHA), and I hope you know that I'll always want what's best for you.</p>
+      <p>I will never forget all the things you've told me, especially during those times when I was going through the saddest chapters of my life. Thank you for being someone I can freely run to, someone who listens without making me feel that my emotions are too much. Just as you've been there for me, I hope you know that you're always free to share your thoughts, worries, and struggles with me, too. You never have to go through everything alone.</p>
+      <p>And of course, I still hold on to that promise we made to each other. Someday, makakarating din tayo sa dream destination natin. Unti-unti nating sisimulan at tutuparin ang mga pangarap natin, and hopefully, next year will be another step closer to making those dreams a reality. One by one, we'll achieve the things we've always talked about. By God's grace, I pray that we'll both become successful and that someday, we'll look back at these moments and realize that all our sacrifices were worth it.</p>
+      <p>You just have to prove to me that you're truly the best friend I could ever ask for, and I promise to do the same for you. Kaya hindi ako magsasawang awayin ka, pagsabihan ka, at kulitin ka whenever I feel you need it. HAHAHA. And most especially, hindi rin ako magsasawang sabihin sa'yo ang magic words na alam mong lagi kong sinasabi: <strong>I LOVE YOU.</strong> Because you made me feel that I'm worthy of being loved and appreciated as a friend, and I'll always be grateful for that.</p>
+      <p>Anyway, ang haba na nito, and you already know some of the things I haven't even mentioned here. Kaya dito ko muna puputulin ang liham na ito. HAHAHA.</p>
+      <p>Again, happy, happy birthday, Lolo! I wish you more birthdays to celebrate, more blessings to receive, good health, genuine happiness, and more achievements to come. May you never lose the courage to pursue everything you've been dreaming of. And of course, tara, celebrate na natin 'yan! You deserve it.</p>
+      <p>Nandito lang ako palagi, just as I've always promised. Through the good days, difficult seasons, unexpected changes, and everything life has yet to bring, you can always count on me.</p>
+      <p>Congratulations on everything you've achieved so far, and here's to more milestones, memories, adventures, and dreams that we'll eventually turn into reality.</p>
+      <p>Forever and ever, I love you so much, Lolo! ❤️</p>
+      <p class="sign">~ Rain</p>
+
+      <div class="after">
+        <p>You made it to the end. One more thing.</p>
+        <button class="btn" id="click-me">Click me</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 3. Question -->
+  <section class="stage" id="question-stage" hidden>
+    <p class="eyebrow">One last question</p>
+    <h2>Do you love me?</h2>
+    <div class="choices" id="choices">
+      <button class="btn yes" id="yes">Yes</button>
+      <span class="slot" id="slot"><button class="btn no" id="no">No</button></span>
+    </div>
+    <p class="tease" id="tease" aria-live="polite"></p>
+  </section>
+
+  <!-- 4. Greeting -->
+  <section class="stage" id="greeting-stage" hidden>
+    <div class="big-heart" aria-hidden="true">💙</div>
+    <h1>Happy Birthday, Lolo!</h1>
+    <p class="wish">More birthdays to celebrate, more blessings to receive, good health, genuine happiness, and more achievements to come. You deserve it.</p>
+    <p class="love">I love you, Lolo &lt;3</p>
+    <p class="sign" style="font-family: var(--font-display); color: var(--deep); font-size: 1.5rem; margin: 0;">~ Rain</p>
+    <button class="btn ghost" id="again">Read the letter again</button>
+  </section>
+</main>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var stages = ['gift-stage', 'letter-stage', 'question-stage', 'greeting-stage'];
+  function show(id) {
+    stages.forEach(function (s) { $(s).hidden = (s !== id); });
+    window.scrollTo(0, 0);
+  }
+
+  /* Backdrop bubbles */
+  if (!reduce) {
+    var wrap = $('bubbles');
+    for (var i = 0; i < 16; i++) {
+      var b = document.createElement('span');
+      var size = 10 + Math.random() * 46;
+      b.style.width = b.style.height = size + 'px';
+      b.style.left = Math.random() * 100 + '%';
+      b.style.animationDuration = (12 + Math.random() * 16) + 's';
+      b.style.animationDelay = (-Math.random() * 20) + 's';
+      wrap.appendChild(b);
+    }
+  }
+
+  /* 1. Open the gift */
+  var gift = $('gift');
+  gift.addEventListener('click', function () {
+    if (gift.classList.contains('open')) return;
+    gift.classList.add('open');
+    setTimeout(function () { show('letter-stage'); }, reduce ? 100 : 1300);
+  });
+
+  /* 2. Click me */
+  $('click-me').addEventListener('click', function () { show('question-stage'); placeReset(); });
+
+  /* 3. Runaway No button */
+  var no = $('no'), yes = $('yes'), slot = $('slot'), tease = $('tease');
+  var placed = false, scale = 1, baseW = 0, baseH = 0, lastFlee = 0, count = 0;
+  var lines = ['Nope, not that one.', 'Nice try!', 'It is getting smaller...', 'You can not catch it.', 'Just press Yes.', 'Almost gone...', 'Yes is right there.'];
+
+  function placeReset() {
+    placed = false; scale = 1; count = 0;
+    no.style.cssText = '';
+    slot.style.width = slot.style.height = '';
+    tease.textContent = '';
+  }
+
+  function flee() {
+    var now = Date.now();
+    if (now - lastFlee < 180) return;
+    lastFlee = now;
+    if (!placed) {
+      var r = no.getBoundingClientRect();
+      baseW = r.width; baseH = r.height;
+      slot.style.width = baseW + 'px'; slot.style.height = baseH + 'px';
+      no.style.position = 'fixed';
+      no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
+      no.style.transformOrigin = 'top left';
+      placed = true;
+      void no.offsetWidth;
+    }
+    scale = Math.max(0.1, scale * 0.82);
+    var w = baseW * scale, h = baseH * scale, pad = 12;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var cur = no.getBoundingClientRect();
+    var cx = cur.left + cur.width / 2, cy = cur.top + cur.height / 2;
+    var y0 = yes.getBoundingClientRect();
+    var x, y, tries = 0, bad;
+    do {
+      x = pad + Math.random() * Math.max(1, vw - w - 2 * pad);
+      y = pad + Math.random() * Math.max(1, vh - h - 2 * pad);
+      var far = Math.hypot(x + w / 2 - cx, y + h / 2 - cy) > Math.min(180, vw / 3);
+      var overYes = x < y0.right + 20 && x + w > y0.left - 20 && y < y0.bottom + 20 && y + h > y0.top - 20;
+      bad = !far || overYes;
+      tries++;
+    } while (bad && tries < 40);
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+    no.style.transform = 'scale(' + scale + ')';
+    tease.textContent = lines[count % lines.length];
+    count++;
+  }
+
+  function near(e) {
+    if (!$('question-stage') || $('question-stage').hidden) return;
+    var r = no.getBoundingClientRect();
+    var d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+    if (d < Math.max(80, r.width / 2 + 56)) flee();
+  }
+  document.addEventListener('pointermove', near);
+  document.addEventListener('pointerdown', near);
+  no.addEventListener('pointerenter', flee);
+  no.addEventListener('pointerdown', function (e) { e.preventDefault(); flee(); });
+  no.addEventListener('focus', flee);
+  no.addEventListener('click', function (e) { e.preventDefault(); lastFlee = 0; flee(); });
+
+  /* 4. Yes -> greeting */
+  yes.addEventListener('click', function () {
+    show('greeting-stage');
+    if (!reduce) confetti();
+  });
+  $('again').addEventListener('click', function () { show('letter-stage'); });
+
+  /* Confetti */
+  function confetti() {
+    var c = $('confetti'), ctx = c.getContext('2d');
+    var dpr = window.devicePixelRatio || 1;
+    c.width = window.innerWidth * dpr; c.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var colors = ['#2fd0d8', '#1796c9', '#0b5d8a', '#ffffff', '#8fe9ee', '#5cc1ec'];
+    var parts = [];
+    for (var i = 0; i < 180; i++) {
+      parts.push({
+        x: window.innerWidth / 2 + (Math.random() - .5) * 120,
+        y: window.innerHeight * 0.55,
+        vx: (Math.random() - .5) * 16,
+        vy: -Math.random() * 17 - 5,
+        s: 6 + Math.random() * 7,
+        r: Math.random() * 6.28,
+        vr: (Math.random() - .5) * .4,
+        c: colors[(Math.random() * colors.length) | 0]
+      });
+    }
+    var start = Date.now();
+    (function tick() {
+      var t = Date.now() - start;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      parts.forEach(function (p) {
+        p.vy += .32; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.globalAlpha = Math.max(0, 1 - t / 6500);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6);
+        ctx.restore();
+      });
+      if (t < 6500) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    })();
+  }
+})();
+</script>
+
+</body>
+</html>
